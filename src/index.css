@@ -101,15 +101,17 @@ footer button:focus-visible,
 /* ---- 1. Hero ---- */
 .hero {
   min-height: calc(100vh - 76px);
-  padding: 9vh 7vw 7vh;
+  padding: 9vh 7vw 0;
   display: grid;
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
   gap: 5vw;
   position: relative;
+  overflow: hidden;
   background: var(--dark-hero);
   color: var(--dark-text);
 }
+.hero-copy { padding-bottom: 9vh; }
 .eyebrow { font: 11px var(--mono); letter-spacing: .12em; color: var(--label-green); text-transform: uppercase; }
 .hero h1 { font: 800 clamp(40px, 5.4vw, 78px)/1.02 Manrope; letter-spacing: -.05em; margin: 18px 0; color: var(--dark-text); }
 .hero h1 span, .section-head h2 i, .footer-big i { font-style: normal; }
@@ -146,9 +148,17 @@ footer button:focus-visible,
 .hero .pill.outline { border: 1.5px solid #CFE6DA; background: transparent; color: var(--dark-text); }
 .hero .pill.outline:hover { background: var(--dark-card); border-color: var(--mint); color: var(--dark-text); }
 
-.hero-photo { max-width: 440px; width: 100%; justify-self: end; }
-.photo-frame { aspect-ratio: 4/5; overflow: hidden; background: var(--dark-card); }
-.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.hero-photo { max-width: 480px; width: 100%; justify-self: end; align-self: end; }
+.photo-frame { position: relative; overflow: visible; background: transparent; }
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -14% -16% 0%;
+  background: radial-gradient(closest-side at 50% 44%, rgba(74, 222, 155, 0.24), rgba(31, 122, 92, 0.14) 55%, transparent 82%);
+  pointer-events: none;
+  z-index: 0;
+}
+.photo-frame img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 .photo-placeholder { aspect-ratio: 4/5; background: var(--dark-card); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .photo-placeholder:before { content: ''; position: absolute; width: 75%; height: 75%; border: 1px solid #ffffff55; border-radius: 50%; }
 .photo-placeholder span { font: 800 clamp(70px, 10vw, 120px) Manrope; letter-spacing: -.1em; color: var(--dark-text); }
@@ -383,8 +393,9 @@ footer .pill.light:hover { background: var(--mint-soft); }
   .brand { font-size: 15px; }
   .mobile-menu { top: 64px; }
   .profile-btn { margin-left: auto; margin-right: 12px; }
-  .hero { grid-template-columns: 1fr; padding: 48px 6vw 40px; gap: 35px; }
-  .hero-photo { justify-self: start; max-width: 320px; }
+  .hero { grid-template-columns: 1fr; padding: 48px 6vw 0; gap: 35px; }
+  .hero-copy { padding-bottom: 0; }
+  .hero-photo { justify-self: center; max-width: 340px; }
   .hero h1 { font-size: clamp(36px, 11vw, 52px); }
   .hero-index { display: none; }
   .section { padding: 56px 6vw; }
