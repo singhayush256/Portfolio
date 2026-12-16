@@ -222,7 +222,7 @@ footer button:focus-visible,
 .skill-evidence button:hover { color: var(--deep-green); }
 .skill-evidence p { color: var(--light-muted); font-size: 13px; }
 
-/* ---- 5. Education ---- */
+/* ---- 5. Education & Semester Results ---- */
 .education-card { display: flex; justify-content: space-between; gap: 30px; border: 1px solid var(--dark-border); padding: clamp(25px, 5vw, 55px); background: transparent; }
 .education-card h3 { font: 600 clamp(20px, 2.4vw, 28px) Manrope; max-width: 650px; letter-spacing: -.04em; color: var(--dark-text); }
 .education-card p { color: var(--dark-muted); line-height: 1.7; }
@@ -230,6 +230,14 @@ footer button:focus-visible,
 .cgpa { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
 .cgpa strong { font: 700 clamp(40px, 5vw, 60px) Manrope; letter-spacing: -.08em; color: var(--mint); }
 .cgpa span, .cgpa small { font: 10px var(--mono); color: var(--dark-muted); }
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.results-grid article { border: 1px solid var(--dark-border); padding: 30px; display: flex; flex-direction: column; background: transparent; }
+.results-grid p { font: 10px var(--mono); color: var(--mint-soft); }
+.results-grid span, .results-grid small { font: 10px var(--mono); color: var(--dark-muted); }
+.results-grid strong { font: 800 clamp(44px, 6vw, 68px) Manrope; letter-spacing: -.1em; color: var(--dark-text); }
+.results-grid small { margin-top: 20px; }
+.empty-state { border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); padding: 35px 0; font: 11px var(--mono); letter-spacing: .18em; color: var(--dark-muted); }
 
 /* ---- 6. Experience ---- */
 .timeline { max-width: 900px; }
@@ -271,15 +279,7 @@ footer button:focus-visible,
 .lb-nav { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dark-border); background: rgba(12, 26, 20, .75); color: var(--dark-text); font-size: 22px; line-height: 1; transition: .2s; }
 .lb-nav:hover { border-color: var(--mint); color: var(--mint); }
 
-/* ---- 8. Results ---- */
-.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.results-grid article { border: 1px solid var(--light-border); padding: 30px; display: flex; flex-direction: column; background: transparent; }
-.results-grid p, .results-grid span, .results-grid small { font: 10px var(--mono); color: var(--light-muted); }
-.results-grid strong { font: 800 clamp(44px, 6vw, 68px) Manrope; letter-spacing: -.1em; color: var(--light-text); }
-.results-grid small { margin-top: 20px; }
-.empty-state { border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); padding: 35px 0; font: 11px var(--mono); letter-spacing: .18em; color: var(--dark-muted); }
-
-/* ---- 9. Resume & Modal ---- */
+/* ---- 8. Resume & Modal ---- */
 .resume-row { display: flex; justify-content: space-between; align-items: center; gap: 30px; border: 1px solid var(--light-border); padding: 35px; background: transparent; }
 .resume-row h3 { font: 700 24px Manrope; margin: 0; color: var(--light-text); }
 .resume-row p { color: var(--light-muted); font-size: 13px; }
@@ -406,7 +406,7 @@ footer .pill.light:hover { background: var(--mint-soft); }
   .cert-thumb { height: 110px; }
   .cert-card { padding: 7px; }
   .cert-card .cert-thumb { height: 105px; }
-  .results-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .results-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .results-grid article { padding: 18px 12px; }
   .results-grid strong { font-size: 40px; }
   .profile-options { gap: 8px; }
