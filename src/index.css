@@ -102,17 +102,17 @@ footer button:focus-visible,
 /* ---- 1. Hero ---- */
 .hero {
   min-height: calc(100vh - 76px);
-  padding: 9vh 7vw 0;
+  padding: 6vh 7vw 0;
   display: grid;
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
-  gap: 5vw;
+  gap: 4vw;
   position: relative;
   overflow: hidden;
   background: var(--dark-hero);
   color: var(--dark-text);
 }
-.hero-copy { padding-bottom: 9vh; }
+.hero-copy { padding-bottom: 7vh; }
 .eyebrow { font: 11px var(--mono); letter-spacing: .12em; color: var(--label-green); text-transform: uppercase; }
 .hero h1 { font: 800 clamp(40px, 5.4vw, 78px)/1.02 Manrope; letter-spacing: -.05em; margin: 18px 0; color: var(--dark-text); }
 .hero h1 span, .section-head h2 i, .footer-big i { font-style: normal; }
@@ -149,13 +149,13 @@ footer button:focus-visible,
 .hero .pill.outline { border: 1.5px solid #CFE6DA; background: transparent; color: var(--dark-text); }
 .hero .pill.outline:hover { background: var(--dark-card); border-color: var(--mint); color: var(--dark-text); }
 
-.hero-photo { max-width: 480px; width: 100%; justify-self: end; align-self: end; }
+.hero-photo { max-width: 520px; width: 100%; justify-self: end; align-self: end; }
 .photo-frame { position: relative; overflow: visible; background: transparent; }
 .photo-frame::before {
   content: '';
   position: absolute;
-  inset: -14% -16% 0%;
-  background: radial-gradient(closest-side at 50% 44%, rgba(74, 222, 155, 0.24), rgba(31, 122, 92, 0.14) 55%, transparent 82%);
+  inset: -12% -16% 6%;
+  background: radial-gradient(closest-side at 50% 42%, rgba(218, 102, 16, 0.72), rgba(170, 74, 12, 0.36) 46%, transparent 78%);
   pointer-events: none;
   z-index: 0;
 }
