@@ -59,6 +59,9 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+.topbar a:focus-visible,
+.topbar button:focus-visible,
+.mobile-menu a:focus-visible,
 .hero a:focus-visible,
 .hero button:focus-visible,
 .dark-section a:focus-visible,
@@ -82,21 +85,21 @@ footer button:focus-visible,
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(241, 246, 242, .92);
+  background: rgba(3, 18, 13, .92);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--light-border);
+  border-bottom: 1px solid var(--dark-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 5vw;
 }
-.brand { font: 800 25px Manrope; letter-spacing: -1px; white-space: nowrap; color: var(--light-text); }
-.brand span { color: var(--emerald); }
+.brand { font: 800 25px Manrope; letter-spacing: -1px; white-space: nowrap; color: var(--dark-text); }
+.brand span { color: var(--mint); }
 .topbar nav { display: flex; gap: clamp(10px, 1.5vw, 25px); }
-.topbar nav a, .profile-btn { font-size: 11px; color: var(--light-muted); transition: .2s; }
-.topbar nav a:hover, .topbar nav a:active, .topbar nav a.active { color: var(--deep-green); }
-.profile-btn { border: 1px solid var(--light-border); border-radius: 30px; padding: 9px 14px; background: transparent; }
-.hamb { display: none; background: none; border: 0; font-size: 22px; color: var(--light-text); }
+.topbar nav a, .profile-btn { font-size: 11px; color: var(--dark-muted); transition: .2s; }
+.topbar nav a:hover, .topbar nav a:active, .topbar nav a.active { color: var(--mint); }
+.profile-btn { border: 1px solid var(--dark-border); border-radius: 30px; padding: 9px 14px; background: transparent; }
+.hamb { display: none; background: none; border: 0; font-size: 22px; color: var(--dark-text); }
 .mobile-menu { display: none; }
 
 /* ---- 1. Hero ---- */
@@ -397,14 +400,14 @@ footer .pill.light:hover { background: var(--mint-soft); }
     top: 76px;
     left: 0;
     right: 0;
-    background: var(--light-bg);
+    background: var(--dark-hero);
     padding: 20px 6vw;
-    border-bottom: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--dark-border);
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
   }
-  .mobile-menu a { font-size: 14px; color: var(--light-muted); transition: .2s; }
-  .mobile-menu a:hover, .mobile-menu a:active { color: var(--deep-green); }
+  .mobile-menu a { font-size: 14px; color: var(--dark-muted); transition: .2s; }
+  .mobile-menu a:hover, .mobile-menu a:active { color: var(--mint); }
   .hero { padding-left: 7vw; padding-right: 7vw; }
   .cert-grid { grid-template-columns: repeat(3, 1fr); }
 }
