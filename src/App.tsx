@@ -1,68 +1,69 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { About } from './components/About';
+import { Achievements } from './components/Achievements';
+import { Contact } from './components/Contact';
+import { Education } from './components/Education';
+import { Experience } from './components/Experience';
+import { Footer } from './components/Footer';
+import { GitHubActivity } from './components/GitHubActivity';
+import { Hero } from './components/Hero';
+import { IntroScreen } from './components/IntroScreen';
+import { Navbar } from './components/Navbar';
+import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
+import { Projects } from './components/Projects';
+import { ResumeModal } from './components/ResumeModal';
+import { ResumeSection } from './components/ResumeSection';
+import { Skills } from './components/Skills';
+import { Project } from './data/portfolio';
 
-const projects = [
- {name:'MediNexa',tag:'AI-Powered Healthcare Management Platform',desc:'A full-stack healthcare platform connecting patients, doctors and hospitals through a unified digital ecosystem. It brings appointments, medical records, prescriptions, laboratory reports, hospital resources and telemedicine into one platform.',stack:['Next.js 14','React','TypeScript','NestJS','Node.js','PostgreSQL','Prisma','Socket.IO','WebRTC','JWT','Redis'],features:['Patient profiles, medical history, appointments and prescriptions','Hospital dashboards for doctors, staff, admissions and operations','Real-time bed availability and admission/discharge workflows','Doctor schedules, patient records and prescription management','Two-way video consultations with call controls','Electronic medical records, laboratory reports and notifications','Role-based portals for patients, doctors, hospitals and staff'],github:'https://github.com/singhayush256/MediNexa',live:'https://medinexa-medicalweb.vercel.app/',num:'01'},
- {name:'ResearchMind AI',tag:'AI Research Intelligence Platform',desc:'An AI-powered platform designed to simplify academic research. It uses Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) to help users analyse research papers, ask questions about uploaded documents, compare studies, explore potential research gaps and generate structured literature reviews.',stack:['Next.js 15','TypeScript','Tailwind CSS','Python','FastAPI','Google Gemini','LangChain','LangGraph','BGE Embeddings','BGE Reranker','PostgreSQL','Qdrant','Docker'],features:['Document-based question answering with source citations','Research paper summarization and comparison','Candidate research gap exploration','AI-powered literature review generation','Document processing and semantic search','Workspace-based document management'],github:'https://github.com/singhayush256/ResearchMind',num:'02'}
-];
-type Cert={issuer:string;name:string;img:string};
-const cp=(n:number)=>`/assets/certificates/collection-pages/cert-${String(n).padStart(2,'0')}.jpg`;
-const certGroups:{title:string;items:Cert[]}[]=[
- {title:'Cloud & AI',items:[
-  {issuer:'AWS Academy',name:'Cloud Foundations',img:cp(2)},
-  {issuer:'AWS Academy',name:'Generative AI Foundations',img:cp(3)},
-  {issuer:'GCET',name:'Cloud & Generative AI Summer Internship',img:cp(6)},
-  {issuer:'TCS iON / MPIT-CoE',name:'AI and Cybersecurity Awareness (AI for All)',img:cp(1)},
-  {issuer:'Udemy',name:'Agentic AI by OpenCode',img:cp(12)}]},
- {title:'DSA & Programming',items:[
-  {issuer:'NPTEL · IIT Kharagpur',name:'Data Structures and Algorithms Using Java · 51%',img:'/assets/certificates/nptel-pages/nptel-1.jpg'},
-  {issuer:'Infosys Springboard',name:'Data Structures and Algorithms using Python – Part 1',img:cp(5)},
-  {issuer:'Infosys Springboard',name:'Object Oriented Programming using Python',img:cp(8)},
-  {issuer:'Infosys Springboard',name:'Programming Fundamentals using Python – Part 2',img:cp(10)},
-  {issuer:'Infosys Springboard',name:'Programming Fundamentals using Python – Part 1',img:cp(9)},
-  {issuer:'Infosys Springboard',name:'Basics of Python',img:cp(7)}]},
- {title:'Web Development',items:[
-  {issuer:'Udemy',name:'Frontend Web Developer: Modern HTML, CSS, JavaScript',img:cp(11)},
-  {issuer:'Infosys Springboard',name:'HTML Advanced',img:cp(4)}]},
- {title:'Software Engineering & Professional Skills',items:[
-  {issuer:'Infosys Springboard',name:'Software Engineering and Agile Software Development',img:cp(14)},
-  {issuer:'Infosys Springboard',name:'Agile Scrum Certification',img:cp(15)},
-  {issuer:'Infosys Springboard',name:'Speak Up',img:cp(13)}]}
-];
-const allCerts=certGroups.flatMap(g=>g.items);
-const stop=(e:{stopPropagation:()=>void})=>e.stopPropagation();
-const groups = [
- {name:'Programming Languages',items:['C','C++','Python','Java','JavaScript']},
- {name:'Frontend Development',items:['HTML','CSS','React','Next.js','TypeScript','Tailwind CSS']},
- {name:'Backend & Frameworks',items:['Node.js','NestJS','FastAPI','Prisma','Socket.IO','LangChain','LangGraph']},
- {name:'AI / Machine Learning',items:['RAG','Generative AI','Machine Learning','Google Gemini','BGE Embeddings','BGE Reranker']},
- {name:'Databases',items:['PostgreSQL','MongoDB','Qdrant']},
- {name:'Tools & Infrastructure',items:['Git','GitHub','Docker','Vercel','Render','AWS','Redis']}
-];
-const nav = ['About','Projects','Skills','Education','Experience','Certifications','Resume','Contact'];
-const sectionId=(s:string)=>s.toLowerCase().replace(/ /g,'-');
-export default function App(){
- const [intro,setIntro]=useState(true); const [skill,setSkill]=useState(''); const [lightbox,setLightbox]=useState<number|null>(null); const [resumeOpen,setResumeOpen]=useState(false); const [menu,setMenu]=useState(false); const [sent,setSent]=useState(false);
- const cur=lightbox!==null?allCerts[lightbox]:null;
- useEffect(()=>{ if(lightbox===null) return; const n=allCerts.length; const h=(e:KeyboardEvent)=>{ if(e.key==='Escape') setLightbox(null); else if(e.key==='ArrowRight') setLightbox((lightbox+1)%n); else if(e.key==='ArrowLeft') setLightbox((lightbox-1+n)%n); }; window.addEventListener('keydown',h); document.body.style.overflow='hidden'; return ()=>{ window.removeEventListener('keydown',h); document.body.style.overflow=''; }; },[lightbox]);
- const skillProjects:Record<string,string[]>={ 'Next.js':['MediNexa','ResearchMind AI'],TypeScript:['MediNexa','ResearchMind AI'],PostgreSQL:['MediNexa','ResearchMind AI'],Python:['ResearchMind AI'],FastAPI:['ResearchMind AI'],LangChain:['ResearchMind AI'],LangGraph:['ResearchMind AI'],Qdrant:['ResearchMind AI'],NestJS:['MediNexa'],Prisma:['MediNexa'],WebRTC:['MediNexa'], 'Socket.IO':['MediNexa'],React:['MediNexa'],Docker:['ResearchMind AI'], 'Google Gemini':['ResearchMind AI']};
- return <div className="site">
-  {intro&&<motion.div className="intro-screen" initial={{opacity:1}} exit={{opacity:0}}><p className="eyebrow">A PERSONAL PORTFOLIO</p><h1>AYUSH<br/><span>SINGH</span></h1><div className="loader"><i/></div><button className="pill light" onClick={()=>{setIntro(false)}}>Enter Portfolio ↗</button><button className="skip" onClick={()=>{setIntro(false)}}>Skip intro</button></motion.div>}
-  <header className="topbar"><a className="brand" href="#home">Ayush Singh<span>.</span></a><nav>{nav.map(n=><a key={n} href={'#'+sectionId(n)}>{n}</a>)}</nav><button className="hamb" onClick={()=>setMenu(!menu)}>☰</button></header>
-  {menu&&<div className="mobile-menu">{nav.map(n=><a key={n} onClick={()=>setMenu(false)} href={'#'+sectionId(n)}>{n}</a>)}</div>}
-  <main>
-   <section id="home" className="hero"><div className="hero-copy"><p className="eyebrow">ASPIRING SOFTWARE ENGINEER · GREATER NOIDA, INDIA</p><h1>Hello, I'm<br/><span>Ayush Singh.</span></h1><h2>Aspiring Software Engineer</h2><p className="lead">Exploring technology, building projects and solving real-world problems.</p><div className="status"><span>Open to Internship Opportunities</span><span>Open to Collaboration</span></div><div className="actions"><a className="pill dark" href="#projects">View My Work ↗</a><button className="pill outline" onClick={()=>setResumeOpen(true)}>Download Resume ↓</button><a className="pill outline" href="#contact">Contact Me</a></div></div><div className="hero-photo"><div className="photo-frame"><img src="/assets/ayush-cutout-900.webp" srcSet="/assets/ayush-cutout-480.webp 383w, /assets/ayush-cutout-900.webp 680w" sizes="(max-width:700px) 80vw, 380px" alt="Ayush Singh" width={680} height={852}/></div></div></section>
-   <section id="about" className="section light-section"><div className="about-grid"><div className="about-left"><div className="section-head"><p className="eyebrow">01 / A LITTLE ABOUT ME</p><h2>Building with curiosity.<br/><i>Growing through creation.</i></h2></div><p className="about-statement">An aspiring software engineer focused on building useful software and solving real-world problems.</p></div><div className="about-details"><p>I'm Ayush Singh, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Galgotias College of Engineering & Technology, Greater Noida.</p><p>I'm an aspiring software engineer who enjoys exploring technology, learning new concepts, and turning ideas into practical solutions. My interests lie in full-stack development, artificial intelligence, machine learning, and building software that solves real-world problems.</p><p>I believe the best way to learn technology is by building with it. Through projects like <strong>MediNexa</strong>, an AI-powered healthcare management platform, and <strong>ResearchMind AI</strong>, an AI-powered research intelligence platform, I'm continuously exploring how modern technologies can be used to create meaningful applications.</p><p>I'm currently focused on strengthening my programming and problem-solving skills, understanding software engineering fundamentals, and growing as a developer through hands-on experience.</p><p><strong>Curiosity drives my learning. Building shapes my experience. Continuous improvement defines my journey.</strong></p><div className="mini-facts"><span><b>01</b> Full-stack projects</span><span><b>02</b> AI & RAG exploration</span><span><b>03</b> Continuous learning</span></div></div></div></section>
-   <section id="projects" className="section dark-section"><div className="section-head"><p className="eyebrow">02 / SELECTED WORK</p><h2>Featured <i>projects.</i></h2><p className="section-sub">A closer look at products I've been building.</p></div><div className="project-list">{projects.map(p=><article className="project" key={p.name}><div className="project-art">{p.name==='MediNexa'?<img className="project-preview" src="/assets/medinexa-preview.png" alt="MediNexa healthcare platform preview"/>:<><span>{p.num}</span><div className="art-mark">R</div></>}</div><div className="project-info"><p className="eyebrow">{p.tag}</p><h3>{p.name}</h3><p>{p.desc}</p><h4>Key features</h4><ul>{p.features.map(f=><li key={f}>{f}</li>)}</ul><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><div className="project-links"><a href={p.github} target="_blank" rel="noreferrer">GitHub Repository ↗</a>{p.live&&<a href={p.live} target="_blank" rel="noreferrer">Live Website ↗</a>}</div></div></article>)}</div></section>
-   <section id="skills" className="section light-section"><div className="section-head"><p className="eyebrow">03 / TOOLS OF THE TRADE</p><h2>Skills & <i>technologies.</i></h2><p className="section-sub">Select a technology to see where it appears in my projects.</p></div><div className="skill-groups">{groups.map(g=><div className="skill-group" key={g.name}><h3>{g.name}</h3><div className="skill-list">{g.items.map(s=><button key={s} className={skill===s?'selected':''} onClick={()=>setSkill(skill===s?'':s)}>{s}<span>↗</span></button>)}</div></div>)}</div>{skill&&<div className="skill-evidence"><button onClick={()=>setSkill('')} aria-label="Close">×</button><b>{skill}</b><p>Project usage: {(skillProjects[skill]||['Technical learning and development']).join(' · ')}</p></div>}</section>
-   <section id="education" className="section dark-section"><div className="section-head"><p className="eyebrow">04 / EDUCATION</p><h2>The academic <i>foundation.</i></h2></div><div className="education-card"><div><p className="eyebrow">2025 — 2029</p><h3>Galgotias College of Engineering & Technology</h3><p>B.Tech · Computer Science & Engineering (AI & ML)</p><p>Dr. A.P.J. Abdul Kalam Technical University (AKTU), Uttar Pradesh</p></div><div className="cgpa"><strong>8.205</strong><span>CGPA</span><small>Expected graduation · 2029</small></div></div><div id="results" className="results-grid"><article><p>SEMESTER 01</p><strong>8.32</strong><span>SGPA</span></article><article><p>SEMESTER 02</p><strong>8.09</strong><span>SGPA</span></article></div></section>
-   <section id="experience" className="section light-section"><div className="section-head"><p className="eyebrow">05 / EXPERIENCE & LEADERSHIP</p><h2>People, teams & <i>initiatives.</i></h2></div><div className="timeline"><article><time>2025 — 2027</time><div><h3>theHackBase · GCET</h3><p className="role">Member (2025) → Sponsorship Coordinator (2026)</p><p>Contributing to the student tech community and sponsorship coordination for campus initiatives.</p></div></article><article><time>2025 — 2027</time><div><h3>StageX</h3><p className="role">Member</p><p>Member of the StageX student community.</p></div></article></div></section>
-   <section id="certifications" className="section dark-section"><div className="section-head"><p className="eyebrow">06 / LEARNING MILESTONES</p><h2>Certificates & <i>learning.</i></h2><p className="section-sub">{allCerts.length} certificates, grouped by relevance. Click any certificate to view it.</p></div>{certGroups.map(g=><div className="cert-group" key={g.title}><h3>{g.title}<span>{g.items.length}</span></h3><div className="cert-grid">{g.items.map(c=><button type="button" className="cert-card" key={c.name} onClick={()=>setLightbox(allCerts.indexOf(c))}><div className="cert-thumb"><img src={c.img} alt={`${c.name} certificate`} loading="lazy"/></div><p>{c.issuer}</p><h4>{c.name}</h4></button>)}</div></div>)}</section>
-   <section id="resume" className="section light-section"><div className="section-head"><p className="eyebrow">07 / THE ONE-PAGE STORY</p><h2>Resume & <i>profile.</i></h2></div><div className="resume-row"><div><h3>Ayush Singh</h3><p>B.Tech CSE (AI & ML) · Aspiring Software Engineer</p><p>Preview the latest resume or download a copy.</p></div><div className="actions"><button className="pill dark" onClick={()=>setResumeOpen(true)}>Preview Resume ↗</button><a className="pill outline" href="/assets/Ayush_Singh_Resume.pdf" download>Download PDF ↓</a></div></div></section>
-   <section id="contact" className="section contact-section"><div className="section-head"><p className="eyebrow">08 / GET IN TOUCH</p><h2>Have an idea?<br/><i>Let's talk.</i></h2></div><div className="contact-grid"><div className="contact-links"><a href="mailto:singhayushsingh055@gmail.com">singhayushsingh055@gmail.com ↗</a><a href="tel:+918114240263">+91 8114240263</a><a href="https://wa.me/918114240263" target="_blank" rel="noreferrer">WhatsApp Me ↗</a><a href="https://www.linkedin.com/in/ayush-singh-209866428" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/singhayush256" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.instagram.com/ayushsingh_256/" target="_blank" rel="noreferrer">Instagram ↗</a></div><form onSubmit={e=>{e.preventDefault();setSent(true);const d=new FormData(e.currentTarget);const subject=encodeURIComponent(String(d.get('subject')||'Portfolio enquiry'));const body=encodeURIComponent(`From: ${d.get('name')}\nEmail: ${d.get('email')}\n\n${d.get('message')}`);window.location.href=`mailto:singhayushsingh055@gmail.com?subject=${subject}&body=${body}`}}><label>Your name<input name="name" required placeholder="Name"/></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label><label>Subject<input name="subject" placeholder="What would you like to discuss?"/></label><label>Message<textarea name="message" rows={4} required placeholder="Write your message..."/></label><button className="pill light" type="submit">Send message ↗</button>{sent&&<small>Your email app should open with the message prepared.</small>}</form></div></section>
-   <footer><div className="footer-big">THANKS FOR <i>VISITING.</i></div><a className="pill light" href="#contact">Let's connect ↗</a><div className="footer-bottom"><span>AYUSH SINGH · PORTFOLIO</span><span>© 2026 · BUILT WITH PURPOSE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-  </main>
-  <AnimatePresence>{resumeOpen&&<motion.div className="modal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}><div className="modal-head"><b>AYUSH SINGH · RESUME</b><div><a href="/assets/Ayush_Singh_Resume.pdf" download>Download ↓</a><button onClick={()=>setResumeOpen(false)}>Close ×</button></div></div><iframe title="Ayush Singh Resume" src="/assets/Ayush_Singh_Resume.pdf"/></motion.div>}</AnimatePresence>
-  <AnimatePresence>{cur&&lightbox!==null&&<motion.div className="lightbox" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setLightbox(null)}><div className="lightbox-head" onClick={stop}><div><small>{cur.issuer} · {lightbox+1} / {allCerts.length}</small><b>{cur.name}</b></div><div><a href={cur.img} target="_blank" rel="noreferrer">Open image ↗</a><button onClick={()=>setLightbox(null)}>Close ×</button></div></div><div className="lightbox-body"><button className="lb-nav" aria-label="Previous certificate" onClick={e=>{stop(e);setLightbox((lightbox-1+allCerts.length)%allCerts.length)}}>‹</button><img src={cur.img} alt={`${cur.name} certificate`} onClick={stop}/><button className="lb-nav" aria-label="Next certificate" onClick={e=>{stop(e);setLightbox((lightbox+1)%allCerts.length)}}>›</button></div></motion.div>}</AnimatePresence>
- </div>
+export default function App() {
+  const [introOpen, setIntroOpen] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  return (
+    <div className="site">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+
+      <AnimatePresence>
+        {introOpen && <IntroScreen onDismiss={() => setIntroOpen(false)} />}
+      </AnimatePresence>
+
+      <Navbar
+        menuOpen={menuOpen}
+        onToggleMenu={() => setMenuOpen((prev) => !prev)}
+        onCloseMenu={() => setMenuOpen(false)}
+      />
+
+      <main id="main-content">
+        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <About />
+        <Projects onSelectCaseStudy={setSelectedProject} />
+        <Skills />
+        <Education />
+        <Experience />
+        <Achievements />
+        <GitHubActivity />
+        <ResumeSection onOpenResume={() => setResumeOpen(true)} />
+        <Contact />
+      </main>
+
+      <Footer />
+
+      <AnimatePresence>
+        <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      </AnimatePresence>
+
+      <AnimatePresence>
+        <ProjectCaseStudyModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </AnimatePresence>
+    </div>
+  );
 }
