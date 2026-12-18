@@ -35,14 +35,17 @@
   --placeholder: #51645A;
   --error-light: #8B1E1E;
 
+  /* orange card border accent */
+  --orange-border: #EA7C2B;
+  --orange-border-hover: #D46515;
+
   /* global 3D floating card tokens */
-  --card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(244, 249, 245, 0.8));
-  --card-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(246, 251, 248, 0.9));
-  --card-border: rgba(182, 204, 190, 0.82);
-  --card-border-hover: rgba(15, 61, 46, 0.65);
+  --card-bg: linear-gradient(155deg, #FFFFFF, #F5FAF7);
+  --card-bg-hover: #FFFFFF;
+  --card-border: var(--orange-border);
+  --card-border-hover: var(--orange-border-hover);
   --card-radius: 22px;
   --card-radius-sm: 16px;
-  --card-perspective: 1100px;
   --card-shadow-sm:
     0 8px 22px -8px rgba(15, 61, 46, 0.08),
     0 2px 8px -2px rgba(15, 61, 46, 0.04),
@@ -57,14 +60,14 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
   --card-shadow-hover:
     0 26px 54px -12px rgba(15, 61, 46, 0.18),
-    0 12px 24px -8px rgba(31, 122, 92, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 12px 26px -8px rgba(234, 124, 43, 0.22),
+    0 0 0 1px rgba(234, 124, 43, 0.45);
   --card-transition:
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease,
-    background 0.24s ease,
-    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -161,14 +164,9 @@ textarea:focus-visible {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
-  backdrop-filter: blur(12px);
   z-index: 1;
   transition: var(--card-transition);
   transition-delay: 0ms;
-  --rx: 0deg;
-  --ry: 0deg;
-  --gx: 50%;
-  --gy: 20%;
 }
 .floating-card--sm { box-shadow: var(--card-shadow-sm); border-radius: var(--card-radius-sm); }
 .floating-card--md { box-shadow: var(--card-shadow-md); }
@@ -176,32 +174,17 @@ textarea:focus-visible {
 
 .floating-card--reveal {
   opacity: 0;
-  transform: perspective(var(--card-perspective)) translate3d(0, 16px, 0);
+  transform: translate3d(0, 14px, 0);
 }
 .floating-card--reveal.is-visible {
   opacity: 1;
-  transform: perspective(var(--card-perspective)) translate3d(0, 0, 0);
+  transform: none;
   transition-delay: var(--stagger-delay, 0ms);
 }
 .floating-card--reveal.is-visible:hover,
+.floating-card--reveal.is-visible:active,
 .floating-card--reveal.is-visible[data-tapped='true'] {
   transition-delay: 0ms;
-}
-
-.floating-card--interactive::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    420px circle at var(--gx) var(--gy),
-    rgba(255, 255, 255, 0.55),
-    rgba(74, 222, 155, 0.08) 40%,
-    transparent 70%
-  );
-  transition: opacity 0.28s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -210,14 +193,7 @@ textarea:focus-visible {
     background: var(--card-bg-hover);
     border-color: var(--card-border-hover);
     box-shadow: var(--card-shadow-hover);
-    transform: perspective(var(--card-perspective))
-      translate3d(0, -6px, 0)
-      rotateX(var(--rx))
-      rotateY(var(--ry))
-      scale(1.018);
-  }
-  .floating-card--interactive:hover::after {
-    opacity: 0.7;
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -231,7 +207,7 @@ textarea:focus-visible {
   background: var(--card-bg-hover);
   border-color: var(--card-border-hover);
   box-shadow: var(--card-shadow-hover);
-  transform: translate3d(0, -4px, 0) scale(1.016);
+  transform: translate3d(0, -4px, 0);
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -360,7 +336,7 @@ textarea:focus-visible {
 }
 .pill.outline {
   border-color: var(--deep-green);
-  background: rgba(255, 255, 255, 0.72);
+  background: #FFFFFF;
   color: var(--deep-green);
   box-shadow: 0 6px 16px -8px rgba(15, 61, 46, 0.14);
 }
@@ -558,35 +534,33 @@ textarea:focus-visible {
 .project-list { display: grid; gap: 36px; }
 .project {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: clamp(18px, 2.8vw, 34px);
-  align-items: stretch;
+  align-items: start;
 }
 .project-art {
-  min-height: 360px;
   padding: 12px;
   display: flex;
-  align-items: stretch;
-  justify-content: stretch;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 .project-preview {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  object-fit: contain;
   border-radius: 15px;
   border: 1px solid rgba(182, 204, 190, 0.7);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-art:hover .project-preview {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 .project-art-fallback {
   width: 100%;
-  height: 100%;
-  min-height: 336px;
+  aspect-ratio: 16 / 11;
+  min-height: 340px;
   border-radius: 15px;
   background: linear-gradient(135deg, #9DBBA9, #1C3A2D);
   color: #FFFFFF;
@@ -1081,6 +1055,11 @@ textarea:focus-visible {
   text-align: left;
   width: 100%;
   cursor: pointer;
+  border-radius: 14px;
+}
+.cert-trigger:focus-visible {
+  outline: 2px solid var(--deep-green);
+  outline-offset: 2px;
 }
 .cert-thumb {
   height: 152px;
@@ -1514,7 +1493,6 @@ textarea:focus-visible {
   .arch-diagram { grid-template-columns: 1fr; }
   .arch-step { flex-direction: column; align-items: stretch; }
   .arch-arrow { text-align: center; transform: rotate(90deg); }
-  .floating-card { --card-perspective: 800px; }
 }
 
 /* ---- Responsive: Mobile ---- */
@@ -1545,8 +1523,8 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
   .about-statement { font-size: 18px; }
-  .project-art { min-height: 220px; }
-  .project-art-fallback { min-height: 200px; }
+  .project-art { min-height: 0; }
+  .project-art-fallback { min-height: 220px; }
   .art-mark { font-size: 86px; }
   .education-card,
   .resume-row {
