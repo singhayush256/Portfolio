@@ -79,12 +79,6 @@ export interface ExperienceItem {
   type: 'leadership' | 'training';
 }
 
-export interface AchievementItem {
-  title: string;
-  context: string;
-  description: string;
-}
-
 export interface GitHubRepo {
   id: number;
   name: string;
@@ -120,7 +114,7 @@ export const profile = {
 
 export const aboutContent = {
   statement:
-    'Computer Science & Engineering (AI & ML) undergraduate from Prayagraj, building practical full-stack and AI systems in Greater Noida.',
+    'An aspiring software engineer focused on building useful software and solving real-world problems.',
   paragraphs: [
     "I'm Ayush Singh, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Galgotias College of Engineering & Technology.",
     "I'm an aspiring software engineer who enjoys exploring technology, learning new concepts, and turning ideas into practical solutions. My interests lie in full-stack development, artificial intelligence, and building software that solves real-world problems.",
@@ -409,24 +403,6 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export const achievements: AchievementItem[] = [
-  {
-    title: 'theHackBase Coordinator',
-    context: 'Galgotias College of Engineering & Technology · 2026–present',
-    description: 'Appointed Coordinator at theHackBase (GCET) after contributing as a Member during 2025–26.',
-  },
-  {
-    title: 'StageX Member',
-    context: 'Student Community · 2025–2027',
-    description: 'Participating in StageX student community initiatives and collaborative campus activities.',
-  },
-  {
-    title: 'Technical Event Organization & Participation',
-    context: 'Campus Technical Activities · GCET',
-    description: 'Contributing to organizing student technical activities, peer workshops, and continuous hands-on building.',
-  },
-];
-
 const cp = (n: number) => `/assets/certificates/collection-pages/cert-${String(n).padStart(2, '0')}.jpg`;
 
 export const certGroups: CertGroup[] = [
@@ -539,7 +515,7 @@ export const navLinks = [
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Achievements', href: '#achievements' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'GitHub', href: '#github' },
   { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },

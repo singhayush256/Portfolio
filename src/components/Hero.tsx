@@ -8,14 +8,16 @@ export function Hero({ onOpenResume }: HeroProps) {
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       <div className="hero-copy">
-        <p className="eyebrow">
-          {profile.name.toUpperCase()} · {profile.location.toUpperCase()}
-        </p>
+        <p className="eyebrow">ASPIRING SOFTWARE ENGINEER · GREATER NOIDA, INDIA</p>
         <h1 id="hero-heading">
-          Building ideas into <span>meaningful software.</span>
+          Hello, I&apos;m
+          <br />
+          <span>Ayush Singh.</span>
         </h1>
-        <h2>{profile.subheadline}</h2>
-        <p className="lead">{profile.shortDescription}</p>
+        <h2>Aspiring Software Engineer</h2>
+        <p className="lead">
+          Exploring technology, building projects and solving real-world problems.
+        </p>
         <div className="status" aria-label="Availability">
           <span>Open to Internship Opportunities</span>
           <span>Open to Collaboration</span>

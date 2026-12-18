@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { achievements, allCerts, certGroups } from '../data/portfolio';
+import { allCerts, certGroups } from '../data/portfolio';
 import { useModalEscape } from '../hooks/useModalEscape';
 
 export function Achievements() {
@@ -25,38 +25,21 @@ export function Achievements() {
 
   return (
     <section
-      id="achievements"
+      id="certifications"
       className="section dark-section"
-      aria-labelledby="achievements-heading"
+      aria-labelledby="certifications-heading"
     >
       <div className="section-head">
-        <p className="eyebrow">06 / MILESTONES &amp; CREDENTIALS</p>
-        <h2 id="achievements-heading">
-          Achievements &amp; <i>certifications.</i>
+        <p className="eyebrow">06 / LEARNING MILESTONES</p>
+        <h2 id="certifications-heading">
+          Certificates &amp; <i>learning.</i>
         </h2>
         <p className="section-sub">
-          Verified college leadership, technical activities, and {allCerts.length} earned course and training certificates.
+          {allCerts.length} certificates, grouped by relevance. Click any certificate to view it.
         </p>
       </div>
 
-      <div className="achievements-grid" aria-label="Achievements and technical activities">
-        {achievements.map((item) => (
-          <article className="achievement-card" key={item.title}>
-            <p className="eyebrow">{item.context}</p>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
-        ))}
-        <article className="achievement-card achievement-upcoming">
-          <p className="eyebrow">CONTINUOUS PROGRESS</p>
-          <h3>More milestones coming soon</h3>
-          <p>
-            New hackathons, project releases, and verified technical achievements will be added here as completed.
-          </p>
-        </article>
-      </div>
-
-      <div id="certifications" className="certs-block">
+      <div className="certs-block">
         {certGroups.map((group) => (
           <div className="cert-group" key={group.title}>
             <h3>

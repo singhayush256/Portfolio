@@ -445,23 +445,7 @@ footer button:focus-visible,
 .timeline p:last-child { margin-bottom: 0; }
 .timeline .role { color: var(--light-text); font-weight: 600; }
 
-/* ---- 7. Achievements & Certificates ---- */
-.achievements-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 38px;
-}
-.achievement-card {
-  background: var(--dark-card);
-  border: 1px solid var(--dark-border);
-  padding: 20px;
-}
-.achievement-card .eyebrow { margin: 0 0 8px; }
-.achievement-card h3 { font: 700 17px Manrope; margin: 0 0 8px; color: var(--dark-text); }
-.achievement-card p:last-child { font-size: 13px; line-height: 1.65; color: var(--dark-muted); margin: 0; }
-.achievement-upcoming { border-style: dashed; background: transparent; }
-
+/* ---- 7. Certificates ---- */
 .certs-block { display: grid; gap: 36px; }
 .cert-group h3 { font: 600 15px Manrope; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; color: var(--dark-text); }
 .cert-group h3 span { font: 10px var(--mono); color: var(--dark-muted); border: 1px solid #2A4A3B; border-radius: 20px; padding: 2px 8px; }
@@ -639,7 +623,7 @@ footer .pill.light:hover { background: var(--mint-soft); }
   .section { padding: 34px 6vw; }
   .section-head { margin-bottom: 20px; }
   .section-head h2 { font-size: clamp(26px, 8vw, 34px); }
-  .about-grid, .project, .contact-grid, .case-two-col, .case-shots, .achievements-grid, .github-grid { grid-template-columns: 1fr; gap: 20px; }
+  .about-grid, .project, .contact-grid, .case-two-col, .case-shots, .github-grid { grid-template-columns: 1fr; gap: 20px; }
   .about-statement { font-size: 18px; }
   .about-details { font-size: 13px; }
   .mini-facts { gap: 10px; }
