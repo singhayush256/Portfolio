@@ -83,11 +83,11 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="photo-frame">
             <img
               src="/assets/ayush-cutout-900.webp"
-              srcSet="/assets/ayush-cutout-480.webp 383w, /assets/ayush-cutout-900.webp 680w"
+              srcSet="/assets/ayush-cutout-480.webp 480w, /assets/ayush-cutout-900.webp 900w"
               sizes="(max-width:700px) 80vw, 380px"
               alt="Portrait of Ayush Singh, Aspiring Software Engineer"
-              width={680}
-              height={852}
+              width={900}
+              height={935}
               fetchPriority="high"
             />
           </div>
