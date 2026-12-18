@@ -1,4 +1,5 @@
 import { profile } from '../data/portfolio';
+import { FloatingCard } from './cards/FloatingCard';
 
 interface ResumeSectionProps {
   onOpenResume: () => void;
@@ -6,7 +7,7 @@ interface ResumeSectionProps {
 
 export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
   return (
-    <section id="resume" className="section dark-section" aria-labelledby="resume-heading">
+    <section id="resume" className="section" aria-labelledby="resume-heading">
       <div className="section-head">
         <p className="eyebrow">08 / THE ONE-PAGE STORY</p>
         <h2 id="resume-heading">
@@ -14,10 +15,13 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
         </h2>
       </div>
 
-      <div className="resume-row">
+      <FloatingCard as="article" className="resume-row" elevation="lg" tiltStrength={1.0}>
         <div>
+          <p className="eyebrow">ONE-PAGE CURRICULUM VITAE · PDF</p>
           <h3>{profile.name}</h3>
-          <p>B.Tech CSE (AI &amp; ML) · {profile.title} · GCET, Greater Noida</p>
+          <p>
+            B.Tech CSE (AI &amp; ML) · {profile.title} · GCET, Greater Noida
+          </p>
           <p>Preview the full one-page PDF resume directly in the browser or download a copy.</p>
         </div>
         <div className="actions">
@@ -32,7 +36,7 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
             Download Resume ↓
           </a>
         </div>
-      </div>
+      </FloatingCard>
     </section>
   );
 }

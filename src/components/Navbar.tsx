@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { navLinks, profile } from '../data/portfolio';
 
 interface NavbarProps {
@@ -8,6 +8,8 @@ interface NavbarProps {
 }
 
 export function Navbar({ menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) {
+  const [activeId, setActiveId] = useState<string>('home');
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -17,6 +19,30 @@ export function Navbar({ menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen, onCloseMenu]);
 
+  useEffect(() => {
+    const ids = ['home', ...navLinks.map((link) => link.href.replace('#', ''))];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] },
+    );
+
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <header className="topbar">
@@ -24,11 +50,20 @@ export function Navbar({ menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) {
           Ayush Singh<span>.</span>
         </a>
         <nav aria-label="Primary navigation">
-          {navLinks.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {navLinks.map((item) => {
+            const targetId = item.href.replace('#', '');
+            const isActive = activeId === targetId;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={isActive ? 'active' : undefined}
+                aria-current={isActive ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
         <button
           type="button"
@@ -44,11 +79,21 @@ export function Navbar({ menuOpen, onToggleMenu, onCloseMenu }: NavbarProps) {
 
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-menu" aria-label="Mobile navigation">
-          {navLinks.map((item) => (
-            <a key={item.href} onClick={onCloseMenu} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {navLinks.map((item) => {
+            const targetId = item.href.replace('#', '');
+            const isActive = activeId === targetId;
+            return (
+              <a
+                key={item.href}
+                onClick={onCloseMenu}
+                href={item.href}
+                className={isActive ? 'active' : undefined}
+                aria-current={isActive ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       )}
     </>

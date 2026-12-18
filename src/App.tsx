@@ -25,6 +25,7 @@ export default function App() {
 
   return (
     <div className="site">
+      <div className="ambient-backdrop" aria-hidden="true" />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { SkillItem, SkillTier, skillCategories } from '../data/portfolio';
+import { FloatingCard } from './cards/FloatingCard';
+import { SkillCard } from './cards/SkillCard';
 
 const TIERS: Array<'All' | SkillTier> = [
   'All',
@@ -12,8 +14,18 @@ export function Skills() {
   const [activeTier, setActiveTier] = useState<'All' | SkillTier>('All');
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
 
+  const visibleCategories = skillCategories
+    .map((category) => ({
+      category,
+      visibleItems:
+        activeTier === 'All'
+          ? category.items
+          : category.items.filter((item) => item.tier === activeTier),
+    }))
+    .filter((entry) => entry.visibleItems.length > 0);
+
   return (
-    <section id="skills" className="section light-section" aria-labelledby="skills-heading">
+    <section id="skills" className="section" aria-labelledby="skills-heading">
       <div className="section-head">
         <p className="eyebrow">03 / TOOLS OF THE TRADE</p>
         <h2 id="skills-heading">
@@ -39,42 +51,29 @@ export function Skills() {
       </div>
 
       <div className="skill-groups">
-        {skillCategories.map((category) => {
-          const visibleItems =
-            activeTier === 'All'
-              ? category.items
-              : category.items.filter((item) => item.tier === activeTier);
-
-          if (visibleItems.length === 0) return null;
-
-          return (
-            <div className="skill-group" key={category.name}>
-              <h3>{category.name}</h3>
-              <div className="skill-list">
-                {visibleItems.map((item) => {
-                  const isSelected = selectedSkill?.name === item.name;
-                  return (
-                    <button
-                      key={item.name}
-                      type="button"
-                      className={isSelected ? 'selected' : ''}
-                      onClick={() => setSelectedSkill(isSelected ? null : item)}
-                      aria-pressed={isSelected}
-                    >
-                      {item.name}
-                      <small className="skill-tier-tag">{item.tier}</small>
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+        {visibleCategories.map((entry, idx) => (
+          <SkillCard
+            key={entry.category.name}
+            category={entry.category}
+            visibleItems={entry.visibleItems}
+            selectedSkill={selectedSkill}
+            onSelectSkill={(item) =>
+              setSelectedSkill((prev) => (prev?.name === item.name ? null : item))
+            }
+            index={idx}
+          />
+        ))}
       </div>
 
       {selectedSkill && (
-        <div className="skill-evidence" role="region" aria-live="polite" aria-label="Selected skill details">
+        <FloatingCard
+          className="skill-evidence"
+          elevation="md"
+          tiltStrength={0.9}
+          role="region"
+          aria-live="polite"
+          aria-label="Selected skill details"
+        >
           <button
             type="button"
             onClick={() => setSelectedSkill(null)}
@@ -87,7 +86,7 @@ export function Skills() {
             <span className="skill-evidence-tier">{selectedSkill.tier}</span>
           </div>
           <p>{selectedSkill.usage}</p>
-        </div>
+        </FloatingCard>
       )}
     </section>
   );

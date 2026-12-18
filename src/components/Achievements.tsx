@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { allCerts, certGroups } from '../data/portfolio';
 import { useModalEscape } from '../hooks/useModalEscape';
+import { CertificateCard } from './cards/CertificateCard';
 
 export function Achievements() {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -26,7 +27,7 @@ export function Achievements() {
   return (
     <section
       id="certifications"
-      className="section dark-section"
+      className="section"
       aria-labelledby="certifications-heading"
     >
       <div className="section-head">
@@ -47,20 +48,13 @@ export function Achievements() {
               <span>{group.items.length}</span>
             </h3>
             <div className="cert-grid">
-              {group.items.map((cert) => (
-                <button
-                  type="button"
-                  className="cert-card"
+              {group.items.map((cert, index) => (
+                <CertificateCard
                   key={cert.name}
-                  onClick={() => setLightbox(allCerts.indexOf(cert))}
-                  aria-label={`View certificate: ${cert.name} from ${cert.issuer}`}
-                >
-                  <div className="cert-thumb">
-                    <img src={cert.img} alt={`${cert.name} certificate`} loading="lazy" />
-                  </div>
-                  <p>{cert.issuer}</p>
-                  <h4>{cert.name}</h4>
-                </button>
+                  cert={cert}
+                  index={index}
+                  onOpen={() => setLightbox(allCerts.indexOf(cert))}
+                />
               ))}
             </div>
           </div>
@@ -87,6 +81,11 @@ export function Achievements() {
                 <b>{currentCert.name}</b>
               </div>
               <div>
+                {currentCert.pdf && (
+                  <a href={currentCert.pdf} download>
+                    Download PDF ↓
+                  </a>
+                )}
                 <a href={currentCert.img} target="_blank" rel="noopener noreferrer">
                   Open image ↗
                 </a>

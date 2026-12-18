@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import { GitHubRepo, fallbackGithubRepos, profile } from '../data/portfolio';
-
-function formatUpdatedDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return 'Recent';
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-}
+import { GitHubRepoCard } from './cards/GitHubRepoCard';
 
 export function GitHubActivity() {
   const [repos, setRepos] = useState<GitHubRepo[]>(fallbackGithubRepos);
@@ -33,7 +28,7 @@ export function GitHubActivity() {
   }, []);
 
   return (
-    <section id="github" className="section light-section" aria-labelledby="github-heading">
+    <section id="github" className="section" aria-labelledby="github-heading">
       <div className="section-head github-head">
         <div>
           <p className="eyebrow">07 / OPEN SOURCE &amp; CODE</p>
@@ -59,24 +54,8 @@ export function GitHubActivity() {
       </div>
 
       <div className="github-grid">
-        {repos.map((repo) => (
-          <a
-            key={repo.id}
-            className="github-card"
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="github-card-top">
-              <h3>{repo.name}</h3>
-              <span aria-hidden="true">↗</span>
-            </div>
-            <p>{repo.description || 'Public repository on GitHub.'}</p>
-            <div className="github-card-meta">
-              <span>{repo.language || 'Code'}</span>
-              <small>Updated {formatUpdatedDate(repo.updated_at)}</small>
-            </div>
-          </a>
+        {repos.map((repo, index) => (
+          <GitHubRepoCard key={repo.id} repo={repo} index={index} />
         ))}
       </div>
     </section>

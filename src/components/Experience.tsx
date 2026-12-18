@@ -1,8 +1,9 @@
 import { experience } from '../data/portfolio';
+import { ExperienceCard } from './cards/ExperienceCard';
 
 export function Experience() {
   return (
-    <section id="experience" className="section light-section" aria-labelledby="experience-heading">
+    <section id="experience" className="section" aria-labelledby="experience-heading">
       <div className="section-head">
         <p className="eyebrow">05 / EXPERIENCE &amp; LEADERSHIP</p>
         <h2 id="experience-heading">
@@ -11,15 +12,12 @@ export function Experience() {
       </div>
 
       <div className="timeline">
-        {experience.map((item) => (
-          <article key={`${item.organization}-${item.period}`}>
-            <time>{item.period}</time>
-            <div>
-              <h3>{item.organization}</h3>
-              <p className="role">{item.role}</p>
-              <p>{item.description}</p>
-            </div>
-          </article>
+        {experience.map((item, idx) => (
+          <ExperienceCard
+            key={`${item.organization}-${item.period}`}
+            item={item}
+            index={idx}
+          />
         ))}
       </div>
     </section>

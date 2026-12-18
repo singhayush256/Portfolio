@@ -1,5 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { profile } from '../data/portfolio';
+import { ContactCard } from './cards/ContactCard';
+import { FloatingCard } from './cards/FloatingCard';
 
 interface FormErrors {
   name?: string;
@@ -94,146 +96,175 @@ export function Contact() {
         <h2 id="contact-heading">
           Have an idea?
           <br />
-          <i>Let's talk.</i>
+          <i>Let&apos;s talk.</i>
         </h2>
       </div>
 
       <div className="contact-grid">
-        <div className="contact-links">
-          <div className="email-copy-row">
-            <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>
-            <button
-              type="button"
-              className="copy-email-btn"
-              onClick={handleCopyEmail}
-            >
-              {copied ? 'Copied!' : 'Copy email'}
-            </button>
-          </div>
-          <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
-          <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
-            WhatsApp Me ↗
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
-          </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-          <a href={profile.instagram} target="_blank" rel="noopener noreferrer">
-            Instagram ↗
-          </a>
+        <div className="contact-cards-grid">
+          <ContactCard
+            label="EMAIL"
+            value={profile.email}
+            href={`mailto:${profile.email}`}
+            index={0}
+            actionButton={{
+              text: copied ? 'Copied!' : 'Copy email',
+              onClick: handleCopyEmail,
+            }}
+          />
+          <ContactCard
+            label="LINKEDIN"
+            value="linkedin.com/in/ayush-singh-209866428"
+            href={profile.linkedin}
+            external
+            index={1}
+          />
+          <ContactCard
+            label="GITHUB"
+            value={`github.com/${profile.githubUsername}`}
+            href={profile.github}
+            external
+            index={2}
+          />
+          <ContactCard
+            label="INSTAGRAM"
+            value="@ayushsingh_256"
+            href={profile.instagram}
+            external
+            index={3}
+          />
+          <ContactCard
+            label="PHONE"
+            value={profile.phoneDisplay}
+            href={profile.phoneHref}
+            index={4}
+          />
+          <ContactCard
+            label="WHATSAPP"
+            value="Message on WhatsApp"
+            href={profile.whatsapp}
+            external
+            index={5}
+          />
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="hp-field" aria-hidden="true">
-            <label htmlFor="contact-website">
-              Website
+        <FloatingCard
+          as="article"
+          className="contact-form-card"
+          elevation="lg"
+          tiltStrength={0.6}
+          staggerIndex={1}
+        >
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor="contact-website">
+                Website
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </label>
+            </div>
+
+            <label htmlFor="contact-name">
+              Your name
               <input
-                id="contact-website"
-                name="website"
+                id="contact-name"
+                name="name"
                 type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
+                required
+                placeholder="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'error-name' : undefined}
               />
+              {errors.name && (
+                <span id="error-name" className="field-error" role="alert">
+                  {errors.name}
+                </span>
+              )}
             </label>
-          </div>
 
-          <label htmlFor="contact-name">
-            Your name
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              required
-              placeholder="Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? 'error-name' : undefined}
-            />
-            {errors.name && (
-              <span id="error-name" className="field-error" role="alert">
-                {errors.name}
-              </span>
+            <label htmlFor="contact-email">
+              Email address
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'error-email' : undefined}
+              />
+              {errors.email && (
+                <span id="error-email" className="field-error" role="alert">
+                  {errors.email}
+                </span>
+              )}
+            </label>
+
+            <label htmlFor="contact-subject">
+              Subject
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                required
+                placeholder="Internship opportunity or project inquiry"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'error-subject' : undefined}
+              />
+              {errors.subject && (
+                <span id="error-subject" className="field-error" role="alert">
+                  {errors.subject}
+                </span>
+              )}
+            </label>
+
+            <label htmlFor="contact-message">
+              Message
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                required
+                placeholder="Write your message..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'error-message' : undefined}
+              />
+              {errors.message && (
+                <span id="error-message" className="field-error" role="alert">
+                  {errors.message}
+                </span>
+              )}
+            </label>
+
+            <button className="pill dark" type="submit" disabled={submitting}>
+              {submitting ? 'Preparing email…' : 'Open in Email App ↗'}
+            </button>
+
+            {statusMessage && (
+              <small
+                role="status"
+                className={statusType === 'error' ? 'form-status-error' : 'form-status-info'}
+              >
+                {statusMessage}
+              </small>
             )}
-          </label>
-
-          <label htmlFor="contact-email">
-            Email address
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
-              required
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? 'error-email' : undefined}
-            />
-            {errors.email && (
-              <span id="error-email" className="field-error" role="alert">
-                {errors.email}
-              </span>
-            )}
-          </label>
-
-          <label htmlFor="contact-subject">
-            Subject
-            <input
-              id="contact-subject"
-              name="subject"
-              type="text"
-              required
-              placeholder="Internship opportunity or project inquiry"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              aria-invalid={Boolean(errors.subject)}
-              aria-describedby={errors.subject ? 'error-subject' : undefined}
-            />
-            {errors.subject && (
-              <span id="error-subject" className="field-error" role="alert">
-                {errors.subject}
-              </span>
-            )}
-          </label>
-
-          <label htmlFor="contact-message">
-            Message
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={4}
-              required
-              placeholder="Write your message..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={errors.message ? 'error-message' : undefined}
-            />
-            {errors.message && (
-              <span id="error-message" className="field-error" role="alert">
-                {errors.message}
-              </span>
-            )}
-          </label>
-
-          <button className="pill light" type="submit" disabled={submitting}>
-            {submitting ? 'Preparing email…' : 'Open in Email App ↗'}
-          </button>
-
-          {statusMessage && (
-            <small
-              role="status"
-              className={statusType === 'error' ? 'form-status-error' : 'form-status-info'}
-            >
-              {statusMessage}
-            </small>
-          )}
-        </form>
+          </form>
+        </FloatingCard>
       </div>
     </section>
   );

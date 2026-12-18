@@ -2,13 +2,16 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SemesterResult, education } from '../data/portfolio';
 import { useModalEscape } from '../hooks/useModalEscape';
+import { EducationCard } from './cards/EducationCard';
+import { FloatingCard } from './cards/FloatingCard';
+import { TimelineCard } from './cards/TimelineCard';
 
 export function Education() {
   const [selectedMarksheet, setSelectedMarksheet] = useState<SemesterResult | null>(null);
   useModalEscape(selectedMarksheet !== null, () => setSelectedMarksheet(null));
 
   return (
-    <section id="education" className="section dark-section" aria-labelledby="education-heading">
+    <section id="education" className="section" aria-labelledby="education-heading">
       <div className="section-head">
         <p className="eyebrow">04 / EDUCATION</p>
         <h2 id="education-heading">
@@ -16,33 +19,37 @@ export function Education() {
         </h2>
       </div>
 
-      <div className="education-card">
-        <div>
-          <p className="eyebrow">{education.period}</p>
-          <h3>{education.institution}</h3>
-          <p>{education.degree}</p>
-          <p>{education.university}</p>
-        </div>
-        <div className="cgpa">
-          <strong>{education.cgpa}</strong>
-          <span>CURRENT CGPA</span>
-          <small>Expected Graduation · {education.expectedGraduation}</small>
-        </div>
-      </div>
+      <EducationCard
+        period={education.period}
+        institution={education.institution}
+        degree={education.degree}
+        university={education.university}
+        cgpa={education.cgpa}
+        expectedGraduation={education.expectedGraduation}
+      />
 
       <div className="academic-timeline" aria-label="Academic progression timeline">
-        {education.timeline.map((step) => (
-          <div className="academic-step" key={step.step}>
-            <span className="academic-step-date">{step.step}</span>
-            <b>{step.title}</b>
-            <small>{step.detail}</small>
-          </div>
+        {education.timeline.map((step, idx) => (
+          <TimelineCard
+            key={step.step}
+            step={step.step}
+            title={step.title}
+            detail={step.detail}
+            index={idx}
+          />
         ))}
       </div>
 
       <div id="results" className="results-grid">
-        {education.semesters.map((sem) => (
-          <article key={sem.id}>
+        {education.semesters.map((sem, idx) => (
+          <FloatingCard
+            key={sem.id}
+            as="article"
+            className="result-card"
+            elevation="md"
+            tiltStrength={1.5}
+            staggerIndex={idx}
+          >
             <div className="result-top">
               <p>{sem.semester}</p>
               <small className="result-status">{sem.status}</small>
@@ -56,7 +63,7 @@ export function Education() {
             >
               Marksheet Preview ↗
             </button>
-          </article>
+          </FloatingCard>
         ))}
       </div>
 

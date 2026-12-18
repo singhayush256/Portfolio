@@ -55,6 +55,7 @@ export interface Cert {
   issuer: string;
   name: string;
   img: string;
+  pdf?: string;
 }
 
 export interface CertGroup {
@@ -404,42 +405,44 @@ export const experience: ExperienceItem[] = [
 ];
 
 const cp = (n: number) => `/assets/certificates/collection-pages/cert-${String(n).padStart(2, '0')}.jpg`;
+const COLLECTION_PDF = '/assets/certificates/Certificates_Collection.pdf';
+const NPTEL_PDF = '/assets/certificates/NPTEL_DSA_Java.pdf';
 
 export const certGroups: CertGroup[] = [
   {
     title: 'Cloud & AI',
     items: [
-      { issuer: 'AWS Academy', name: 'Cloud Foundations', img: cp(2) },
-      { issuer: 'AWS Academy', name: 'Generative AI Foundations', img: cp(3) },
-      { issuer: 'GCET', name: 'Cloud & Generative AI Summer Internship', img: cp(6) },
-      { issuer: 'TCS iON / MPIT-CoE', name: 'AI and Cybersecurity Awareness (AI for All)', img: cp(1) },
-      { issuer: 'Udemy', name: 'Agentic AI by OpenCode', img: cp(12) },
+      { issuer: 'AWS Academy', name: 'Cloud Foundations', img: cp(2), pdf: COLLECTION_PDF },
+      { issuer: 'AWS Academy', name: 'Generative AI Foundations', img: cp(3), pdf: COLLECTION_PDF },
+      { issuer: 'GCET', name: 'Cloud & Generative AI Summer Internship', img: cp(6), pdf: COLLECTION_PDF },
+      { issuer: 'TCS iON / MPIT-CoE', name: 'AI and Cybersecurity Awareness (AI for All)', img: cp(1), pdf: COLLECTION_PDF },
+      { issuer: 'Udemy', name: 'Agentic AI by OpenCode', img: cp(12), pdf: COLLECTION_PDF },
     ],
   },
   {
     title: 'DSA & Programming',
     items: [
-      { issuer: 'NPTEL · IIT Kharagpur', name: 'Data Structures and Algorithms Using Java · 51%', img: '/assets/certificates/nptel-pages/nptel-1.jpg' },
-      { issuer: 'Infosys Springboard', name: 'Data Structures and Algorithms using Python – Part 1', img: cp(5) },
-      { issuer: 'Infosys Springboard', name: 'Object Oriented Programming using Python', img: cp(8) },
-      { issuer: 'Infosys Springboard', name: 'Programming Fundamentals using Python – Part 2', img: cp(10) },
-      { issuer: 'Infosys Springboard', name: 'Programming Fundamentals using Python – Part 1', img: cp(9) },
-      { issuer: 'Infosys Springboard', name: 'Basics of Python', img: cp(7) },
+      { issuer: 'NPTEL · IIT Kharagpur', name: 'Data Structures and Algorithms Using Java · 51%', img: '/assets/certificates/nptel-pages/nptel-1.jpg', pdf: NPTEL_PDF },
+      { issuer: 'Infosys Springboard', name: 'Data Structures and Algorithms using Python – Part 1', img: cp(5), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Object Oriented Programming using Python', img: cp(8), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Programming Fundamentals using Python – Part 2', img: cp(10), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Programming Fundamentals using Python – Part 1', img: cp(9), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Basics of Python', img: cp(7), pdf: COLLECTION_PDF },
     ],
   },
   {
     title: 'Web Development',
     items: [
-      { issuer: 'Udemy', name: 'Frontend Web Developer: Modern HTML, CSS, JavaScript', img: cp(11) },
-      { issuer: 'Infosys Springboard', name: 'HTML Advanced', img: cp(4) },
+      { issuer: 'Udemy', name: 'Frontend Web Developer: Modern HTML, CSS, JavaScript', img: cp(11), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'HTML Advanced', img: cp(4), pdf: COLLECTION_PDF },
     ],
   },
   {
     title: 'Software Engineering & Professional Skills',
     items: [
-      { issuer: 'Infosys Springboard', name: 'Software Engineering and Agile Software Development', img: cp(14) },
-      { issuer: 'Infosys Springboard', name: 'Agile Scrum Certification', img: cp(15) },
-      { issuer: 'Infosys Springboard', name: 'Speak Up', img: cp(13) },
+      { issuer: 'Infosys Springboard', name: 'Software Engineering and Agile Software Development', img: cp(14), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Agile Scrum Certification', img: cp(15), pdf: COLLECTION_PDF },
+      { issuer: 'Infosys Springboard', name: 'Speak Up', img: cp(13), pdf: COLLECTION_PDF },
     ],
   },
 ];

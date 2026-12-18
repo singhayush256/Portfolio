@@ -1,4 +1,5 @@
 import { profile } from '../data/portfolio';
+import { FloatingCard } from './cards/FloatingCard';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -18,10 +19,12 @@ export function Hero({ onOpenResume }: HeroProps) {
         <p className="lead">
           Exploring technology, building projects and solving real-world problems.
         </p>
+
         <div className="status" aria-label="Availability">
           <span>Open to Internship Opportunities</span>
           <span>Open to Collaboration</span>
         </div>
+
         <div className="actions">
           <a className="pill dark" href="#projects">
             View My Projects ↗
@@ -56,20 +59,43 @@ export function Hero({ onOpenResume }: HeroProps) {
             Contact Me
           </a>
         </div>
+
+        <div className="hero-highlights" aria-label="Quick profile highlights">
+          <FloatingCard className="hero-mini-card" elevation="sm" tiltStrength={2.0} staggerIndex={0}>
+            <span className="eyebrow">CURRENT FOCUS</span>
+            <b>Full-Stack &amp; AI/ML</b>
+          </FloatingCard>
+          <FloatingCard className="hero-mini-card" elevation="sm" tiltStrength={2.0} staggerIndex={1}>
+            <span className="eyebrow">EDUCATION · GCET</span>
+            <b>B.Tech CSE (AI &amp; ML) · 8.205 CGPA</b>
+          </FloatingCard>
+        </div>
       </div>
 
       <div className="hero-photo">
-        <div className="photo-frame">
-          <img
-            src="/assets/ayush-cutout-900.webp"
-            srcSet="/assets/ayush-cutout-480.webp 383w, /assets/ayush-cutout-900.webp 680w"
-            sizes="(max-width:700px) 80vw, 380px"
-            alt="Portrait of Ayush Singh, Aspiring Software Engineer"
-            width={680}
-            height={852}
-            fetchPriority="high"
-          />
-        </div>
+        <FloatingCard
+          as="article"
+          className="hero-profile-card"
+          elevation="lg"
+          tiltStrength={1.5}
+          staggerIndex={1}
+        >
+          <div className="photo-frame">
+            <img
+              src="/assets/ayush-cutout-900.webp"
+              srcSet="/assets/ayush-cutout-480.webp 383w, /assets/ayush-cutout-900.webp 680w"
+              sizes="(max-width:700px) 80vw, 380px"
+              alt="Portrait of Ayush Singh, Aspiring Software Engineer"
+              width={680}
+              height={852}
+              fetchPriority="high"
+            />
+          </div>
+          <div className="hero-profile-caption">
+            <span className="eyebrow">BASED IN GREATER NOIDA</span>
+            <b>B.Tech CSE (AI &amp; ML) · 2025–2029</b>
+          </div>
+        </FloatingCard>
       </div>
     </section>
   );
