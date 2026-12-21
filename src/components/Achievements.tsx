@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { allCerts, certGroups } from '../data/portfolio';
 import { useModalEscape } from '../hooks/useModalEscape';
@@ -60,71 +61,75 @@ export function Achievements() {
         ))}
       </div>
 
-      <AnimatePresence>
-        {currentCert && lightbox !== null && (
-          <motion.div
-            className="lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${currentCert.name} certificate preview`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
-          >
-            <div className="lightbox-head" onClick={(e) => e.stopPropagation()}>
-              <div>
-                <small>
-                  {currentCert.issuer} · {lightbox + 1} / {allCerts.length}
-                </small>
-                <b>{currentCert.name}</b>
-              </div>
-              <div>
-                {currentCert.pdf && (
-                  <a href={currentCert.pdf} download>
-                    Download PDF ↓
-                  </a>
-                )}
-                <a href={currentCert.img} target="_blank" rel="noopener noreferrer">
-                  Open image ↗
-                </a>
-                <button type="button" onClick={() => setLightbox(null)}>
-                  Close ×
-                </button>
-              </div>
-            </div>
-            <div className="lightbox-body">
-              <button
-                type="button"
-                className="lb-nav"
-                aria-label="Previous certificate"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightbox((lightbox - 1 + allCerts.length) % allCerts.length);
-                }}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {currentCert && lightbox !== null && (
+              <motion.div
+                className="lightbox"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${currentCert.name} certificate preview`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setLightbox(null)}
               >
-                ‹
-              </button>
-              <img
-                src={currentCert.img}
-                alt={`${currentCert.name} certificate`}
-                onClick={(e) => e.stopPropagation()}
-              />
-              <button
-                type="button"
-                className="lb-nav"
-                aria-label="Next certificate"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLightbox((lightbox + 1) % allCerts.length);
-                }}
-              >
-                ›
-              </button>
-            </div>
-          </motion.div>
+                <div className="lightbox-head" onClick={(e) => e.stopPropagation()}>
+                  <div>
+                    <small>
+                      {currentCert.issuer} · {lightbox + 1} / {allCerts.length}
+                    </small>
+                    <b>{currentCert.name}</b>
+                  </div>
+                  <div>
+                    {currentCert.pdf && (
+                      <a href={currentCert.pdf} download>
+                        Download PDF ↓
+                      </a>
+                    )}
+                    <a href={currentCert.img} target="_blank" rel="noopener noreferrer">
+                      Open image ↗
+                    </a>
+                    <button type="button" onClick={() => setLightbox(null)}>
+                      Close ×
+                    </button>
+                  </div>
+                </div>
+                <div className="lightbox-body">
+                  <button
+                    type="button"
+                    className="lb-nav"
+                    aria-label="Previous certificate"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightbox((lightbox - 1 + allCerts.length) % allCerts.length);
+                    }}
+                  >
+                    ‹
+                  </button>
+                  <img
+                    src={currentCert.img}
+                    alt={`${currentCert.name} certificate`}
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                  <button
+                    type="button"
+                    className="lb-nav"
+                    aria-label="Next certificate"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightbox((lightbox + 1) % allCerts.length);
+                    }}
+                  >
+                    ›
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 }

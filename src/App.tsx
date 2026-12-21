@@ -12,6 +12,7 @@ import { IntroScreen } from './components/IntroScreen';
 import { Navbar } from './components/Navbar';
 import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
 import { Projects } from './components/Projects';
+import { ResultModal } from './components/ResultModal';
 import { ResumeModal } from './components/ResumeModal';
 import { ResumeSection } from './components/ResumeSection';
 import { Skills } from './components/Skills';
@@ -21,6 +22,7 @@ export default function App() {
   const [introOpen, setIntroOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [resultOpen, setResultOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
@@ -45,7 +47,7 @@ export default function App() {
         <About />
         <Projects onSelectCaseStudy={setSelectedProject} />
         <Skills />
-        <Education />
+        <Education onOpenResult={() => setResultOpen(true)} />
         <Experience />
         <Achievements />
         <GitHubActivity />
@@ -57,6 +59,10 @@ export default function App() {
 
       <AnimatePresence>
         <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      </AnimatePresence>
+
+      <AnimatePresence>
+        <ResultModal isOpen={resultOpen} onClose={() => setResultOpen(false)} />
       </AnimatePresence>
 
       <AnimatePresence>
