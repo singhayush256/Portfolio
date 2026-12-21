@@ -344,6 +344,7 @@ export const education = {
   university: 'Dr. A.P.J. Abdul Kalam Technical University',
   expectedGraduation: '2029',
   cgpa: '8.205',
+  resultPdf: '/assets/Ayush_Result_1st_Year.pdf',
   timeline: [
     { step: 'Aug 2025', title: 'Enrolled in B.Tech CSE (AI & ML)', detail: 'Galgotias College of Engineering & Technology (AKTU)' },
     { step: 'Semester 01', title: '8.32 SGPA', detail: 'First-semester academic standing' },
