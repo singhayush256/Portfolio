@@ -8,7 +8,6 @@ export function About() {
         <div className="about-left-col">
           <FloatingCard as="article" className="about-lead-card" elevation="lg" tiltStrength={1.1}>
             <div className="section-head">
-              <p className="eyebrow">01 / A LITTLE ABOUT ME</p>
               <h2 id="about-heading">
                 Building with curiosity.
                 <br />

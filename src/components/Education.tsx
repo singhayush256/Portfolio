@@ -6,7 +6,6 @@ export function Education() {
   return (
     <section id="education" className="section" aria-labelledby="education-heading">
       <div className="section-head">
-        <p className="eyebrow">04 / EDUCATION</p>
         <h2 id="education-heading">
           The academic <i>foundation.</i>
         </h2>

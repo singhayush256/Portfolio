@@ -9,7 +9,6 @@ export function ResumeSection({ onOpenResume }: ResumeSectionProps) {
   return (
     <section id="resume" className="section" aria-labelledby="resume-heading">
       <div className="section-head">
-        <p className="eyebrow">08 / THE ONE-PAGE STORY</p>
         <h2 id="resume-heading">
           Resume &amp; <i>profile.</i>
         </h2>

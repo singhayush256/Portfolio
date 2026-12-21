@@ -5,7 +5,6 @@ export function Experience() {
   return (
     <section id="experience" className="section" aria-labelledby="experience-heading">
       <div className="section-head">
-        <p className="eyebrow">05 / EXPERIENCE &amp; LEADERSHIP</p>
         <h2 id="experience-heading">
           College involvement &amp; <i>leadership.</i>
         </h2>

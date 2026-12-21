@@ -26,7 +26,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         </div>
 
         <div className="actions">
-          <a className="pill dark" href="#projects">
+          <a className="pill outline" href="#projects">
             View My Projects ↗
           </a>
           <a

@@ -92,7 +92,6 @@ export function Contact() {
   return (
     <section id="contact" className="section contact-section" aria-labelledby="contact-heading">
       <div className="section-head">
-        <p className="eyebrow">09 / GET IN TOUCH</p>
         <h2 id="contact-heading">
           Have an idea?
           <br />

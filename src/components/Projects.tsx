@@ -9,7 +9,6 @@ export function Projects({ onSelectCaseStudy }: ProjectsProps) {
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <div className="section-head">
-        <p className="eyebrow">02 / SELECTED WORK</p>
         <h2 id="projects-heading">
           Featured <i>projects.</i>
         </h2>

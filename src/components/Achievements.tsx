@@ -31,7 +31,6 @@ export function Achievements() {
       aria-labelledby="certifications-heading"
     >
       <div className="section-head">
-        <p className="eyebrow">06 / LEARNING MILESTONES</p>
         <h2 id="certifications-heading">
           Certificates &amp; <i>learning.</i>
         </h2>

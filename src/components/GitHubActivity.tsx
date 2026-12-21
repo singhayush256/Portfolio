@@ -31,7 +31,6 @@ export function GitHubActivity() {
     <section id="github" className="section" aria-labelledby="github-heading">
       <div className="section-head github-head">
         <div>
-          <p className="eyebrow">07 / OPEN SOURCE &amp; CODE</p>
           <h2 id="github-heading">
             GitHub <i>activity.</i>
           </h2>

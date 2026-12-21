@@ -27,7 +27,6 @@ export function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-heading">
       <div className="section-head">
-        <p className="eyebrow">03 / TOOLS OF THE TRADE</p>
         <h2 id="skills-heading">
           Skills &amp; <i>technologies.</i>
         </h2>
