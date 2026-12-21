@@ -63,15 +63,6 @@ export interface CertGroup {
   items: Cert[];
 }
 
-export interface SemesterResult {
-  id: string;
-  semester: string;
-  sgpa: string;
-  status: string;
-  marksheetUrl?: string;
-  marksheetNote: string;
-}
-
 export interface ExperienceItem {
   period: string;
   organization: string;
@@ -358,24 +349,6 @@ export const education = {
     { step: 'Semester 02', title: '8.09 SGPA', detail: 'Second-semester standing · 8.205 cumulative CGPA' },
     { step: '2026 — 2029', title: 'Core CS, AI/ML & Graduation', detail: 'Ongoing undergraduate coursework · Expected graduation 2029' },
   ],
-  semesters: [
-    {
-      id: 'sem-1',
-      semester: 'SEMESTER 01',
-      sgpa: '8.32',
-      status: 'Completed',
-      marksheetNote:
-        'Official Semester 01 marksheet scan/PDF slot is ready. No unofficial marks or fabricated subject tables are displayed.',
-    },
-    {
-      id: 'sem-2',
-      semester: 'SEMESTER 02',
-      sgpa: '8.09',
-      status: 'Completed',
-      marksheetNote:
-        'Official Semester 02 marksheet scan/PDF slot is ready. No unofficial marks or fabricated subject tables are displayed.',
-    },
-  ] as SemesterResult[],
 };
 
 export const experience: ExperienceItem[] = [
