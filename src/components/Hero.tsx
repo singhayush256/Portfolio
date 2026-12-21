@@ -63,7 +63,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div className="hero-highlights" aria-label="Quick profile highlights">
           <FloatingCard className="hero-mini-card" elevation="sm" tiltStrength={2.0} staggerIndex={0}>
             <span className="eyebrow">CURRENT FOCUS</span>
-            <b>Full-Stack &amp; AI/ML</b>
+            <b>Full-Stack, AI/ML &amp; DSA</b>
           </FloatingCard>
           <FloatingCard className="hero-mini-card" elevation="sm" tiltStrength={2.0} staggerIndex={1}>
             <span className="eyebrow">EDUCATION · GCET</span>
