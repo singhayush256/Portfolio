@@ -100,6 +100,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ayush-singh-209866428',
   github: 'https://github.com/singhayush256',
   githubUsername: 'singhayush256',
+  leetcode: 'https://leetcode.com/u/singhayush2567/',
   instagram: 'https://www.instagram.com/ayushsingh_256/',
   resumePdf: '/assets/Ayush_Singh_Resume.pdf',
 };

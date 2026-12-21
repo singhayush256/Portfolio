@@ -49,6 +49,15 @@ export function Hero({ onOpenResume }: HeroProps) {
           </a>
           <a
             className="pill outline"
+            href={profile.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LeetCode ↗
+          </a>
+          <span className="actions-break" aria-hidden="true" />
+          <a
+            className="pill outline"
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
