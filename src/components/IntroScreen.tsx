@@ -1,10 +1,16 @@
 import { motion } from 'framer-motion';
+import { useModalEscape } from '../hooks/useModalEscape';
 
 interface IntroScreenProps {
   onDismiss: () => void;
 }
 
+/**
+ * Displays the dark entrance splash screen before fading into the light portfolio.
+ */
 export function IntroScreen({ onDismiss }: IntroScreenProps) {
+  useModalEscape(true, onDismiss);
+
   return (
     <motion.div
       className="intro-screen"
