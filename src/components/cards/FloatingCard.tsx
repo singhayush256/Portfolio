@@ -85,7 +85,7 @@ export function FloatingCard(props: FloatingCardProps) {
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.05) {
+    if (rect.top < window.innerHeight * 0.98) {
       setVisible(true);
       return;
     }
