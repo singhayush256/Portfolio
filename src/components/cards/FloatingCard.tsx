@@ -57,7 +57,7 @@ export function FloatingCard(props: FloatingCardProps) {
     children,
     className = '',
     elevation = 'md',
-    tiltStrength: _tiltStrength,
+    tiltStrength = 1.0,
     staggerIndex = 0,
     interactive = true,
     reveal = true,
@@ -66,6 +66,7 @@ export function FloatingCard(props: FloatingCardProps) {
   } = props;
 
   const nodeRef = useRef<HTMLElement | null>(null);
+  const frameRef = useRef<number | null>(null);
   const tapTimerRef = useRef<number | null>(null);
   const [visible, setVisible] = useState(!reveal);
   const [tapped, setTapped] = useState(false);
@@ -109,9 +110,55 @@ export function FloatingCard(props: FloatingCardProps) {
 
   useEffect(() => {
     return () => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       if (tapTimerRef.current !== null) window.clearTimeout(tapTimerRef.current);
     };
   }, []);
+
+  const canTiltMouse = () => {
+    if (!interactive || tiltStrength <= 0 || typeof window === 'undefined') return false;
+    return (
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  };
+
+  const resetTilt = () => {
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+    }
+    const el = nodeRef.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || !canTiltMouse()) return;
+    const el = nodeRef.current;
+    if (!el) return;
+
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      // Gentle perspective cap preserves razor-sharp typography while adding depth
+      const maxDeg = Math.min(tiltStrength, 1.15);
+      const rotX = (0.5 - py) * (maxDeg * 2);
+      const rotY = (px - 0.5) * (maxDeg * 2);
+
+      el.style.setProperty('--rx', `${rotX.toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${rotY.toFixed(2)}deg`);
+      frameRef.current = null;
+    });
+  };
 
   const handlePointerDown = (e: PointerEvent<HTMLElement>) => {
     if (!interactive || e.pointerType === 'mouse') return;
@@ -156,6 +203,8 @@ export function FloatingCard(props: FloatingCardProps) {
     className: mergedClassName,
     style: mergedStyle,
     'data-tapped': tapped ? 'true' : undefined,
+    onPointerMove: handlePointerMove,
+    onPointerLeave: resetTilt,
     onPointerDown: handlePointerDown,
     onPointerUp: clearTap,
     onPointerCancel: clearTap,
